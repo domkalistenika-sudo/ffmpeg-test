@@ -8,19 +8,19 @@
   <h1>Status biblioteki FFmpeg:</h1>
   <pre id="output">Ładowanie...</pre>
 
-  <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.2/dist/ffmpeg.min.js"></script>
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.2/dist/umd/ffmpeg.min.js"></script>
   <script>
-    const output = document.getElementById('output');
+    const output = document.getElementById("output");
 
     const loadFFmpeg = async () => {
       try {
         const { createFFmpeg } = FFmpeg;
         const ffmpeg = createFFmpeg({ log: true });
-        output.textContent = 'Ładowanie biblioteki...';
+        output.textContent = "Ładowanie biblioteki...";
         await ffmpeg.load();
-        output.textContent = '✅ FFmpeg załadowany pomyślnie!';
+        output.textContent = "✅ FFmpeg załadowany pomyślnie!";
       } catch (err) {
-        output.textContent = '❌ Błąd podczas ładowania:\n' + err.message;
+        output.textContent = "❌ Błąd podczas ładowania:\n" + err.message;
       }
     };
 
